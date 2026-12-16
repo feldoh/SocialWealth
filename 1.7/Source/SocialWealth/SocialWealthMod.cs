@@ -1,4 +1,5 @@
-﻿using Verse;
+﻿using System.Reflection;
+using Verse;
 using UnityEngine;
 using HarmonyLib;
 
@@ -20,7 +21,7 @@ public class SocialWealthMod : Mod
 #endif
 
         Harmony harmony = new("feldoh.rimworld.SocialWealth.main");
-        harmony.PatchAll();
+        harmony.PatchAll(Assembly.GetExecutingAssembly());
     }
 
     public override void DoSettingsWindowContents(Rect inRect)
